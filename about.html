@@ -152,14 +152,6 @@ h2{font-family:"Noto Serif TC",serif;font-size:clamp(26px,3.2vw,32px);line-heigh
 .timeline .next .ev::before{border-style:dashed}
 .timeline .next h3::after{content:"預計";color:var(--muted)}
 
-/* ========== 研究方向（Research）：左文字 + 右流程 1→4 ========== */
-.research{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.research h3{font-family:"Noto Serif TC",serif;margin:0 0 12px;font-size:21px}
-.research p{margin:0 0 12px}
-.pipe{list-style:none;margin:0;padding:0;counter-reset:p;border-left:2px solid var(--accent)}
-.pipe li{counter-increment:p;padding:10px 0 10px 20px;position:relative}
-.pipe li::before{content:counter(p);font-family:"IBM Plex Mono",monospace;color:var(--accent);margin-right:14px}
-.pipe li+li{border-top:1px dashed var(--line)}
 
 /* ========== 證照與競賽（Honors）+ 技能 ========== */
 .honors{width:100%;border-collapse:collapse}
@@ -220,7 +212,6 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
   .work{grid-template-columns:var(--gut) 1fr}
   .work .thumb{grid-column:2;margin:16px 0 0;max-width:320px}
   .abilities{grid-template-columns:1fr;gap:20px}
-  .research{grid-template-columns:1fr}
   .life{grid-template-columns:220px 1fr;gap:28px}
 }
 /* ========== 手機版（寬度 ≤ 560px）排版調整 ========== */
@@ -285,7 +276,6 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
       <a href="index.html#about">關於</a>
       <a href="index.html#works">作品</a>
       <a href="index.html#journey">經歷</a>
-      <a href="index.html#research">研究</a>
       <a href="#life">生活</a>
       <a href="index.html#contact">聯絡</a>
     </nav>

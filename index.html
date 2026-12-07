@@ -153,14 +153,6 @@ h2{font-family:"Noto Serif TC",serif;font-size:clamp(26px,3.2vw,32px);line-heigh
 .timeline .next .ev::before{border-style:dashed}
 .timeline .next h3::after{content:"預計";color:var(--muted)}
 
-/* ========== 研究方向（Research）：左文字 + 右流程 1→4 ========== */
-.research{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.research h3{font-family:"Noto Serif TC",serif;margin:0 0 12px;font-size:21px}
-.research p{margin:0 0 12px}
-.pipe{list-style:none;margin:0;padding:0;counter-reset:p;border-left:2px solid var(--accent)}
-.pipe li{counter-increment:p;padding:10px 0 10px 20px;position:relative}
-.pipe li::before{content:counter(p);font-family:"IBM Plex Mono",monospace;color:var(--accent);margin-right:14px}
-.pipe li+li{border-top:1px dashed var(--line)}
 
 /* ========== 證照與競賽（Honors）+ 技能 ========== */
 .honors{width:100%;border-collapse:collapse}
@@ -211,7 +203,6 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
   .work{grid-template-columns:var(--gut) 1fr}
   .work .thumb{grid-column:2;margin:16px 0 0;max-width:320px}
   .abilities{grid-template-columns:1fr;gap:20px}
-  .research{grid-template-columns:1fr}
 }
 /* ========== 手機版（寬度 ≤ 560px）排版調整 ========== */
 @media (max-width:560px){
@@ -253,7 +244,6 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
       <a href="#about">關於</a>
       <a href="#works">作品</a>
       <a href="#journey">經歷</a>
-      <a href="#research">研究</a>
       <a href="about.html#life" target="_blank" rel="noopener">生活 ↗</a>
       <a href="#contact">聯絡</a>
     </nav>
@@ -342,7 +332,7 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
           <span class="no">02</span>
           <span>
             <h3>ICU 與病房護理排班</h3>
-            <p>用開源最佳化排班系統為 ICU、172、173 病房等單位排班，自製轉換工具補上缺口。一般病房排班人力時間估計省下約 86%。</p>
+            <p>用開源最佳化排班系統為 ICU、172、173 病房等單位排班，自製轉換工具補上缺口。以一個一般病房的流程估算，每月排班由約 15 人時降至約 2 人時。</p>
             <span class="meta">臨床系統 · <b>需求訪談與規則設定</b></span><br>
             <span class="more">看細節 →</span>
           </span>
@@ -419,25 +409,6 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
         <li><span class="y">2025</span><div class="ev"><h3>富邦人壽實習 <span class="when">2025.07–2026.01</span></h3><p>資訊服務處智能技術系統科。</p></div></li>
         <li class="now"><span class="y">2026</span><div class="ev"><h3>台北榮總 AI 中心</h3><p>研究助理，負責手術室與 ICU 等單位的護理排班。</p></div></li>
         <li class="next"><span class="y">2027</span><div class="ev"><h3>澳洲語言進修 <span class="when">2027.03–07</span></h3><p>加強英文論文閱讀與學術溝通，為研究所做準備。</p></div></li>      </ol>
-    </section>
-
-    <!-- ========== 研究方向（Research）========== -->
-    <section id="research">
-      <div class="head"><span class="label">Research</span><h2>想繼續研究的事</h2></div>
-      <div class="research body-col">
-        <div>
-          <h3>讓臨床資料流得動</h3>
-          <p>排班系統讓我看到：工具只在單一系統裡運作，資料就很難和醫院其他系統互通。</p>
-          <p>我想用 FHIR 標準，讓臨床資料能被串接、被重複使用。</p>
-        </div>
-        <!-- 右側研究流程 1→4 -->
-        <ol class="pipe" aria-label="研究構想流程">
-          <li>排班與臨床資料</li>
-          <li>轉成 FHIR Schedule / Slot</li>
-          <li>SMART on FHIR 應用</li>
-          <li>回到臨床端使用</li>
-        </ol>
-      </div>
     </section>
 
     <!-- ========== 證照與競賽（Honors）========== -->
@@ -538,7 +509,7 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
     <h3>ICU 與病房護理排班</h3>
     <h4>問題</h4><p>排班需求訪談時了解到，病房現行的做法是：所有人先以紙本或線上要班、要假；白班、小夜、大夜的 leader 各自花上將近一天的休假時間排出初版；護理長審核、調整後，還要再花至少 3 小時把班表輸入系統。</p>
     <p>耗時又耗人力，而且改一個人的班，就牽一髮動全身。</p>
-    <h4>我做了什麼</h4><p>使用開源的 Nurse Scheduling System（以最佳化演算法自動排班），負責各單位的排班需求訪談與規則設定。系統還沒有 AI 功能時，每個單位的排班規則都由我手動設定進系統；10 月起系統加入 AI 功能，目前主要的規則仍由我手動設定，同時以測試的方式使用 AI，已經接近可以完全由 AI 排班。每月排完班，我也會把使用上遇到的問題和改進建議回饋給主管，作為系統修改的依據。</p>
+    <h4>我做了什麼</h4><p>使用開源的 Nurse Scheduling System（以最佳化演算法自動排班），負責各單位的排班需求訪談與規則設定。系統還沒有 AI 功能時，每個單位的排班規則都由我手動設定進系統；10 月起系統加入 AI 功能，目前主要的規則仍由我手動設定，同時以測試的方式使用 AI：AI 目前協助代填部分規則，仍由我核對、試排。每月排完班，我也會把使用上遇到的問題和改進建議回饋給主管，作為系統修改的依據。</p>
     <p>每個月的流程：護理長提供本月特殊規則、上月班表與本月要班 → 我在排班網站輸入並產生班表、檢核 → 轉換成各單位的格式（ICU 用 VBA 巨集套回原本的大檔，一般病房用我做的轉換工具）。</p>
     <h4>導入單位</h4>
     <ul>
@@ -550,10 +521,10 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
     <h4>補上系統的缺口：自製轉換工具</h4><p>開源系統排出的班表不能直接上傳院內人事系統，每個休假格都要再判定是例假、休息日還是國定假。我做了一個免安裝的網頁工具，依人員身分（公職／契約）與勞基法 28 天週期自動判定假別，並處理姓名比對、班別代碼對應；預覽表可以直接點選修正，也會自動提示遺漏。</p>
     <figure><img src="img/conversion-tool.png" alt="轉換工具流程：排班結果、院內上傳範本、預約休假紀錄，經過解析對應、假別判定、預覽調整、自動檢查，輸出人事系統上傳檔、派班表與單位設定檔" loading="lazy"><figcaption>轉換工具：純前端網頁，打開瀏覽器就能用；單位設定可匯出給其他單位共用。</figcaption></figure>
     <h4>從第 6 版學到的事</h4><p>第一次幫一般病房排班，來回改到第 6 版，護理長負擔太重，一度不想再用。後來我設計了排班需求調查表，讓規則在開排前就一次收齊。</p>
-    <h4>成果</h4><p>一般病房每月的排班作業，從 <b>5 人各花約 3 小時</b>，降到 <b>2 人共約 2 小時</b>，估計節省約 <b>86%</b> 的人力時間。三位臨床組長和行政助理不必再參與排班行政，可以把時間還給臨床照護。</p>
+    <h4>成果</h4><p>以一個一般病房的流程估算，每月的排班作業由 <b>約 15 人時</b>降至 <b>約 2 人時</b>。</p>
     <h4>進行中：讓護理長自己完成排班</h4><p>現在每個月還是由我操作。下一步有兩件事：</p>
     <ul>
-      <li><b>AI 代填設定（測試中）：</b>已排過班的單位，讓 AI 讀上個月的 YAML 規則檔加上本月資料，代填排班設定；新單位則由 AI 依需求調查表建立規則。目前已經接近可以完全由 AI 排班。</li>
+      <li><b>AI 代填設定（測試中）：</b>已排過班的單位，讓 AI 讀上個月的 YAML 規則檔加上本月資料，代填排班設定；新單位則由 AI 依需求調查表建立規則。AI 目前協助代填部分規則，仍由我核對、試排。</li>
       <li><b>工具整合：</b>排班網站、VBA、轉換工具、調查表分散在好幾個地方，對護理長負擔太大。正在把它們整合成一個網站，並用 Git 版控。</li>
     </ul>
     <figure><img src="img/scheduling-now-future.png" alt="排班流程現在與未來：左邊是現在由我操作的四個步驟，右邊是未來護理長自行操作、AI 輔助的四個步驟" loading="lazy"><figcaption>左：現在由我操作。右：目標是護理長自己操作，AI 輔助。</figcaption></figure>
@@ -608,7 +579,7 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
       <li><b>查詢 FHIR：</b>平行查詢 Patient、Condition、MedicationRequest、AllergyIntolerance、Observation。</li>
       <li><b>資料萃取：</b>用 LOINC、SNOMED CT、ICD-10、ATC 代碼比對，換算單位、取最新數值。</li>
       <li><b>規則式評分：</b>計算 ASA 建議、RCRI、STOP-BANG、Apfel，並提示過敏、抗凝血藥、異常檢驗、術前用藥調整與禁食時間。</li>
-      <li><b>寫回 FHIR：</b>結果以 preliminary 狀態寫回 Observation、RiskAssessment，等醫師確認。</li>
+      <li><b>寫回 FHIR：</b>SMART 模式只讀、不寫回；另外的 API 測試模式才支援寫回（以 preliminary 狀態寫入 Observation、RiskAssessment），這部分只做過模擬測試。</li>
       <li><b>三種啟動方式：</b>SMART App Launch（從電子病歷直接開啟、自動帶入病人）、網頁與 REST API、Dify Agent 自訂工具。</li>
     </ul>
     <figure><img src="img/fhir-anesthesia-flow.png" alt="評估流程：查詢 FHIR、資料萃取、規則式評分、產生摘要、寫回 FHIR，以及資料不足的處理、安全設計、測試與驗證" loading="lazy"><figcaption>評估流程</figcaption></figure>
