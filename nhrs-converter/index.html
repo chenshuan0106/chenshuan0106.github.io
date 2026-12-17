@@ -189,12 +189,12 @@ var Core = (function(){
   }
   function parseRoster(rows){
     let h=-1, ci={};
-    for (let r=0;r<Math.min(15,rows.length);r++){
+    for (let r=0;r<Math.min(30,rows.length);r++){
       const cells = (rows[r]||[]).map(nospace);
       const n = cells.findIndex(x=>x==='姓名');
       if (n>=0){ h=r; ci.name=n;
-        ci.id = cells.findIndex(x=>/^身分證/.test(x));
-        ci.card = cells.findIndex(x=>/卡號/.test(x));
+        ci.id = cells.findIndex(x=>/身[分份]證|統一編號|證號|^ID$|^身分號/i.test(x));
+        ci.card = cells.findIndex(x=>/卡號|刷卡/.test(x));
         ci.emp = cells.findIndex(x=>/^(員編|員工編號|員工代號|職編)$/.test(x));
         break; }
     }
@@ -205,7 +205,7 @@ var Core = (function(){
       if (!name || seen.has(name)) continue; seen.add(name);
       list.push({name, id: ci.id>=0 ? nospace(row[ci.id]) : '', card: ci.card>=0 ? nospace(row[ci.card]) : '', emp: ci.emp>=0 ? nospace(row[ci.emp]) : ''});
     }
-    return {list, hasId:ci.id>=0, hasCard:ci.card>=0};
+    return {list, hasId:ci.id>=0, hasCard:ci.card>=0, idHead: ci.id>=0 ? String(rows[h][ci.id]) : '', heads:(rows[h]||[]).filter(x=>x!=null&&String(x).trim()).map(String).slice(0,12)};
   }
   function match(people, roster){
     const byEmp = new Map(), byName = new Map();
@@ -265,7 +265,7 @@ $('fRos').addEventListener('change', async e=>{
     for (const n of wb.SheetNames){ r = Core.parseRoster(rowsOf(wb.Sheets[n], false)); if (!r.error) break; }
     if (r.error){ $('sRos').textContent = r.error; return; }
     S.roster = r.list; $('dRos').classList.add('on');
-    $('sRos').textContent = `${f.name}：${r.list.length} 人` + (r.hasId?'':'（沒有身分證欄）') + (r.hasCard?'':'（沒有卡號欄）');
+    $('sRos').textContent = `${f.name}：${r.list.length} 人` + (r.hasId && r.hasCard ? '' : `（找不到${r.hasId?'':'身分證'}${!r.hasId&&!r.hasCard?'、':''}${r.hasCard?'':'卡號'}欄；名冊表頭是：${r.heads.join('、')}）`);
     applyRoster(); renderPpl(); renderOut();
   } catch(err){ $('sRos').textContent = '讀檔失敗：' + err.message; }
 });
