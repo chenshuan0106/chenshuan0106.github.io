@@ -48,9 +48,9 @@ header h1{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0 0 8px}
 <h1 id="cvT">班表轉 NHRS</h1>
 <p class="note" style="margin:0">簡易操作說明</p>
 <ol>
-<li><b>放班表</b>：把排好的班表 Excel 拖進「① 病房班表」框，或點框選檔案。網頁會自動選最新月份，確認上方顯示的人數和天數對不對。</li>
+<li><b>放班表</b>：把排好的班表 Excel 拖進「① 病房班表」框，或點框選檔案。<b>一個分頁只放一版班表</b>，同一頁有好幾塊時只會讀最上面那塊；用代碼（D、O、P…）排的，分頁裡要留「代號／班時」對照表。網頁會自動選最新月份，確認上方顯示的人數和天數對不對。</li>
 <li><b>放名冊</b>：把上個月上傳 NHRS 的檔案拖進「② 人員名冊」框，網頁會自動帶入身分證和卡號。新進人員會顯示紅色，直接在表格裡補上。</li>
-<li><b>檢查班別代碼</b>：<br><span class="tag b">紅色</span>還沒對照，在右邊填 NHRS 代碼（點格子會跳出選單）<br><span class="tag w">黃色</span>系統猜的，確認一下對不對<br>填完按「記住這組對照」，下個月同一台電腦就不用再填。</li>
+<li><b>檢查班別代碼</b>：<br><span class="tag b">紅色</span>還沒對照，在右邊填 NHRS 代碼（點格子選，或直接輸入）<br><span class="tag w">黃色</span>系統猜的，確認一下對不對<br>填完按「記住這組對照」，下個月同一台電腦就不用再填。</li>
 <li><b>下載</b>：下方預覽沒有紅格後，按「下載 NHRS xlsx」，再把這個檔案上傳到 NHRS。</li>
 </ol>
 <p><b>注意</b></p>
@@ -65,7 +65,7 @@ header h1{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0 0 8px}
 <h1>班表轉 NHRS</h1>
 <p class="note" style="margin:0">檔案只在這個瀏覽器裡處理，不會上傳。網頁只記住「班別代碼對照」，不記任何姓名、身分證或卡號。</p>
 <div class="drops">
-<label class="drop" id="dSrc"><b>① 病房班表（.xlsx）</b>
+<label class="drop" id="dSrc"><b>① 病房班表（.xlsx）</b>一個分頁只放一版班表
 <input type="file" id="fSrc" accept=".xlsx,.xls"><div class="st" id="sSrc">尚未選擇</div></label>
 <label class="drop" id="dRos"><b>② 人員名冊（.xlsx / .csv）</b>需有「姓名、身分證、卡號」欄；上個月的 NHRS 上傳檔也可以
 <input type="file" id="fRos" accept=".xlsx,.xls,.csv"><div class="st" id="sRos">尚未選擇（可之後在下方手動填）</div></label>
