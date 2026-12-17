@@ -94,7 +94,7 @@ tr.miss td{background:var(--bad)}
 <div class="bar"><span class="note" id="mapInfo"></span><button class="ghost" id="saveMap">記住這組對照</button><button class="ghost" id="resetMap">還原預設</button></div>
 <div class="scroll"><table class="stack"><thead><tr><th>班表上的寫法</th><th>次數</th><th>NHRS 代碼</th><th>狀態</th></tr></thead><tbody id="mapBody"></tbody></table></div>
 <p class="note" style="margin:0 0 8px">格子裡 [ ] 括號的內容會自動去掉；沒排班的空格算「（空白）」，請填它要轉成例假還是休息日。</p>
-<datalist id="codes"><option>AA<option>AB<option>AC<option>AD<option>K<option>12-08<option>例假<option>休息日<option>國定假<option>休假<option>特休</datalist>
+<datalist id="codes"></datalist>
 </section>
 
 <section id="secPpl" hidden>
@@ -278,12 +278,18 @@ function buildMap(){
   S.map = {};
   for (const k of Object.keys(counts())) S.map[k] = saved[k] ?? Core.SURE[k] ?? Core.GUESS[k] ?? '';
 }
+const BASE_CODES=['AA','AB','AC','AD','K','12-08','例假','休息日','國定假','休假','特休','公假','病假','事假','婚假','喪假','產假','陪產假','補休','公差'];
+function renderCodes(){
+  const all=[...new Set([...BASE_CODES,...Object.values(saved),...Object.values(S.map)].filter(Boolean))];
+  $('codes').innerHTML=all.map(c=>`<option value="${esc(c)}">`).join('');
+}
 function renderMap(){
+  renderCodes();
   const c = counts();
   const keys = Object.keys(c).sort((a,b)=>c[b]-c[a]);
   $('mapBody').innerHTML = keys.map((k,i)=>{
     const [t,cls] = statusOf(k);
-    return `<tr class="${cls==='b'?'miss':cls==='w'?'need':''}"><td>${esc(k)}</td><td>${c[k]}</td><td><input type="text" list="codes" id="m${i}" data-k="${esc(k)}" value="${esc(S.map[k])}" aria-label="${esc(k)} 的 NHRS 代碼"></td><td><span class="tag ${cls}" id="t${i}">${t}</span></td></tr>`;
+    return `<tr class="${cls==='b'?'miss':cls==='w'?'need':''}"><td>${esc(k)}</td><td>${c[k]}</td><td><input type="text" list="codes" id="m${i}" data-k="${esc(k)}" value="${esc(S.map[k])}" placeholder="選擇或直接輸入" aria-label="${esc(k)} 的 NHRS 代碼"></td><td><span class="tag ${cls}" id="t${i}">${t}</span></td></tr>`;
   }).join('');
   const miss = keys.filter(k=>!S.map[k]).length, guess = keys.filter(k=>statusOf(k)[1]==='w').length;
   $('mapInfo').textContent = `${keys.length} 種寫法` + (miss?`，${miss} 種未填`:'') + (guess?`，${guess} 種是推測`:'');
