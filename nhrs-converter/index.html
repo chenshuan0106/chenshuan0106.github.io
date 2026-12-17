@@ -126,7 +126,7 @@ var Core = (function(){
   const nospace = s => String(s??'').replace(/\s+/g,'');
   const isEmp = t => /^[A-Z]{1,3}\d{4,}$/.test(t);
   const CJK = /[\u4e00-\u9fff]/;
-  const SKIP = /^(日期|星期|上班人數|行政班|白班|小夜|大夜|人數|合計|總計|小計|備註)/;
+  const SKIP = /^(代號|時數|班時|日期|星期|上班人數|行政班|白班|小夜|大夜|人數|合計|總計|小計|備註)/;
   function splitName(s){
     s = nospace(s);
     const m = s.match(/^(.+?)(A?HN|N\d?|行助|NP|SV|書記)$/);
@@ -140,6 +140,22 @@ var Core = (function(){
       const cols=[c];
       while (cols.length<31 && Number(row[c+cols.length])===cols.length+1 && String(row[c+cols.length]).trim()!=='') cols.push(c+cols.length);
       if (cols.length>=28) return cols;
+    }
+    return null;
+  }
+  // 分頁內的「代號／班時」對照表
+  function findLegend(rows){
+    for (let r=0;r<rows.length;r++){
+      const row=rows[r]||[];
+      for (let c=0;c<row.length;c++){
+        if (nospace(row[c])!=='代號') continue;
+        let br=-1;
+        for (let k=1;k<=4;k++) if (nospace(rows[r+k]?.[c])==='班時'){ br=r+k; break; }
+        if (br<0) continue;
+        const L={};
+        for (let x=c+1;x<row.length;x++){ const code=nospace(row[x]), t=norm(rows[br]?.[x]); if (code && t) L[code]=t; }
+        if (Object.keys(L).length) return L;
+      }
     }
     return null;
   }
@@ -167,7 +183,9 @@ var Core = (function(){
       people.push({raw:t, name, rank, emp:next, shifts:cells.map(v=>norm(v)||BLANK)});
     }
     if (!people.length) return {error:'日期列左邊找不到人名'};
-    return {ym, nDays:days.length, people};
+    const legend = findLegend(rows); let translated = 0;
+    if (legend) for (const p of people) p.shifts = p.shifts.map(s => { const k=nospace(s); if (legend[k]){ translated++; return legend[k]; } return s; });
+    return {ym, nDays:days.length, people, legend: legend ? Object.keys(legend).length : 0, translated};
   }
   function parseRoster(rows){
     let h=-1, ci={};
@@ -257,7 +275,7 @@ function loadSheet(n){
   const res = Core.parseSchedule(rowsOf(S.wb.Sheets[n], true));
   if (res.error){ $('sheetInfo').textContent = '　' + res.error; ['secMap','secPpl','secOut'].forEach(i=>$(i).hidden=true); return; }
   S.sched = res;
-  $('sheetInfo').textContent = '　' + (res.ym ? `${res.ym.y} 年 ${res.ym.m} 月，` : '') + `${res.nDays} 天，${res.people.length} 人`;
+  $('sheetInfo').textContent = '　' + (res.ym ? `${res.ym.y} 年 ${res.ym.m} 月，` : '') + `${res.nDays} 天，${res.people.length} 人` + (res.translated ? `；已用分頁內的代號表翻譯 ${res.translated} 格` : '');
   S.ppl = res.people.map(p=>({...p, on:true, id:'', card:''}));
   buildMap(); applyRoster();
   renderMap(); renderPpl(); renderOut();
