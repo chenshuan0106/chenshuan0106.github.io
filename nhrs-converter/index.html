@@ -36,7 +36,7 @@ header h1{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0 0 8px}
 .drop .st{margin-top:6px;font-size:14px;color:var(--mute)}
 </style>
 <style>
-#cover{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;padding:32px 16px}
+#cover{position:fixed;inset:0;z-index:10;background:rgb(16 48 74/.35);overflow-y:auto;padding:32px 16px}
 #cover>div{max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 22px}
 #cover h1{font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0 0 6px}
 #cover ol{padding-left:1.4em;margin:18px 0}#cover li{margin-bottom:12px}
@@ -44,7 +44,7 @@ header h1{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0 0 8px}
 #cover[hidden]{display:none}
 .help{float:right;min-height:40px;padding:0 14px;font-size:15px}
 </style>
-<div id="cover" role="dialog" aria-modal="true" aria-labelledby="cvT"><div>
+<div id="cover" hidden role="dialog" aria-modal="true" aria-labelledby="cvT"><div>
 <h1 id="cvT">班表轉 NHRS</h1>
 <p class="note" style="margin:0">簡易操作說明</p>
 <ol>
@@ -58,7 +58,7 @@ header h1{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0 0 8px}
 <li>檔案只在這台電腦處理，不會上傳到網路。</li>
 <li>人員表格裡不需要上傳的人（例如行政助理），取消勾選就好。</li>
 </ul>
-<button id="cvGo">開始使用</button>
+<button id="cvGo">關閉</button>
 </div></div>
 <header><div>
 <button class="ghost help" id="cvOpen">操作說明</button>
@@ -210,6 +210,8 @@ const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>
 const KEY = 'nhrs-code-map-v1';
 let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY)||'{}')||{}; } catch(e) {}
 $('cvGo').addEventListener('click',()=>{$('cover').hidden=true;});
+$('cover').addEventListener('click',e=>{if(e.target.id==='cover')$('cover').hidden=true;});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('cover').hidden=true;});
 $('cvOpen').addEventListener('click',()=>{$('cover').hidden=false;$('cover').scrollTop=0;});
 const S = {wb:null, srcName:'', sheet:'', sched:null, roster:null, map:{}, ppl:[]};
 
